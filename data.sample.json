@@ -1,0 +1,23 @@
+{
+  "appTitle": "Checklist (exemple)",
+  "sections": [
+    {
+      "id": "avant",
+      "title": "Section 1 (exemple)",
+      "description": "Remplacez cette section en important votre JSON.",
+      "items": [
+        "Exemple : point de contrôle 1",
+        "Exemple : point de contrôle 2"
+      ]
+    },
+    {
+      "id": "admin",
+      "title": "Section 2 (exemple)",
+      "description": "Deuxième section (exemple).",
+      "items": [
+        "Exemple : point de contrôle A",
+        "Exemple : point de contrôle B"
+      ]
+    }
+  ]
+}

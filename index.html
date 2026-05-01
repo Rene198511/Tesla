@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Checklist (PWA)</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icons/icon-192.png" alt="" />
+      <div>
+        <div class="title">Checklist</div>
+        <div class="subtitle" id="subtitle">Mode hors ligne • Sauvegarde locale</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btnInstall" hidden>Installer</button>
+      <button class="btn" id="btnImport">Importer</button>
+      <button class="btn" id="btnExport">Exporter</button>
+      <button class="btn danger" id="btnReset">Remise à zéro</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="progressCard">
+        <div class="progressRow">
+          <div class="progressLabel">Progression</div>
+          <div class="progressValue" id="progressText">0% (0/0)</div>
+        </div>
+        <div class="progressBar"><div class="progressFill" id="progressFill"></div></div>
+      </div>
+      <div class="sectionList" id="sectionList"></div>
+    </aside>
+
+    <section class="content">
+      <div class="mobileSectionPicker">
+        <select id="sectionSelect" class="select"></select>
+      </div>
+
+      <div class="card">
+        <div class="cardHeader">
+          <div>
+            <h1 id="sectionTitle">—</h1>
+            <p id="sectionDesc" class="muted"></p>
+          </div>
+          <div class="navBtns">
+            <button class="btn" id="btnPrev">◀</button>
+            <button class="btn" id="btnNext">▶</button>
+          </div>
+        </div>
+
+        <div id="items" class="items"></div>
+      </div>
+
+      <footer class="foot">
+        <div class="muted">Astuce : cette PWA fonctionne hors connexion une fois chargée au moins une fois.</div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Import modal -->
+  <div class="modal" id="importModal" aria-hidden="true">
+    <div class="modalCard">
+      <div class="modalHeader">
+        <div>
+          <div class="modalTitle">Importer une checklist (JSON)</div>
+          <div class="muted">Collez un JSON au format indiqué ci-dessous, puis cliquez sur “Charger”.</div>
+        </div>
+        <button class="btn" id="btnCloseImport">✕</button>
+      </div>
+
+      <textarea id="importText" class="textarea" spellcheck="false"></textarea>
+
+      <details class="details">
+        <summary>Voir le format attendu</summary>
+        <pre class="code">{
+  "appTitle": "Ma checklist",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Titre section",
+      "description": "(optionnel)",
+      "items": ["Item 1", "Item 2"]
+    }
+  ]
+}</pre>
+      </details>
+
+      <div class="modalFooter">
+        <button class="btn" id="btnLoadImport">Charger</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
